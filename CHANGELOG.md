@@ -1,5 +1,24 @@
 # Changelog
 
+## [[v1.0.2]](https://github.com/The-Courier-Guy/TCG_Common/releases/tag/v1.0.2)
+
+### Fixed
+
+- Packing now gives the same parcels as the released Shopify app (`MasterPackingParityTest` holds it to that):
+    - A box with a `max_weight` of `null` or `0` has no weight limit. Previously this was treated as a zero limit.
+    - An item heavier than the highest weight limit set on any box is sent on its own, as is an item that no box
+      takes on size and weight together.
+    - An item goes into the smallest box that takes all that is left of it, or else the largest box.
+    - A parcel never goes over the weight limit of its box, including when items are added to the space left over.
+    - Box sizes supplied in `dimension` are used for packing; they are set from the box's sides when not supplied.
+    - `getFitsIndex()` matches by size only.
+- Packing no longer loops without end, or leaves items out of the parcels, when the box chosen for an item cannot take
+  it. The best packing that takes every item is used instead.
+- `ShipLogicParcelController` no longer fails on unused box rows (a side of `0`).
+- `packContainers()` no longer raises a warning for a container without `max_weight`, and no longer loses the items
+  when none of them fit the container.
+- Important security updates.
+
 ## [[v1.0.1]](https://github.com/The-Courier-Guy/TCG_Common/releases/tag/v1.0.1)
 
 ### Fixed

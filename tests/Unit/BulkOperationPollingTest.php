@@ -1,10 +1,12 @@
 <?php
 
-require_once __DIR__ . '/Support/LogStub.php';
+namespace Tcg\Common\Tests\Unit;
 
 use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\TestCase;
 use Tcg\Common\Shopify\Services\Product\ShopifyProductService;
+
+require_once __DIR__ . '/Support/LogStub.php';
 
 class BulkOperationPollingTest extends TestCase
 {

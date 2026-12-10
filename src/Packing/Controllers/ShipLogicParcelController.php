@@ -34,8 +34,22 @@ class ShipLogicParcelController
             return $a['length'] <=> $b['length']
                 ?: $a['width'] <=> $b['width']
                     ?: $a['height'] <=> $b['height']
-                        ?: $a['max_weight'] <=> $b['max_weight'];
+                        ?: ($a['max_weight'] ?? null) <=> ($b['max_weight'] ?? null);
         });
+        // The sizes the packing works with are the ones the caller supplies in 'dimension' (the Shopify app's box
+        // model gives whole centimetres). Boxes without them are packed by their own sides.
+        foreach ($this->boxes as $key => $box) {
+            $dimension = $box['dimension'] ?? [];
+            if (!isset($dimension['length'], $dimension['width'], $dimension['height'])) {
+                $dimension = [
+                    'length' => (float)$box['length'],
+                    'width'  => (float)$box['width'],
+                    'height' => (float)$box['height'],
+                    'volume' => (float)$box['length'] * (float)$box['width'] * (float)$box['height'],
+                ];
+            }
+            $this->boxes[$key]['dimension'] = $dimension;
+        }
         $this->j = 0;
 
         $this->commonPackingController = new CommonPackingController($this->boxes);
