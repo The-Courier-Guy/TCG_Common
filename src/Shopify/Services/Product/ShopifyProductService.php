@@ -69,10 +69,10 @@ mutation {
   }
 }
 GRAPHQL;
-        $response = $client->query([
+        $response          = $client->query([
             'query' => $bulkQueryMutation,
         ]);
-        $result   = $response->getDecodedBody();
+        $result            = $response->getDecodedBody();
 
         $operationId = self::bulkOperationIdFromStartResult($result, $shop);
         if ($operationId === null) {
@@ -165,8 +165,9 @@ GRAPHQL;
         $recordsToInsert = [];
         $recordsToUpdate = [];
         $existingKeys    = [];
-        $existingRecords    = [];
+        $existingRecords = [];
         DB::table('product_dimensions')
+          ->where('shop', $shop)
           ->select('id')
           ->selectRaw(
               "MD5(
@@ -175,7 +176,7 @@ GRAPHQL;
           )
           ->selectRaw("CONCAT(product_id, '-', variant_id) as `key`")
           ->orderBy('id')->chunkById(100, function ($records) use (&$existingKeys, &$existingRecords) {
-                $mapped = $records->mapWithKeys(function ($item) {
+                $mapped          = $records->mapWithKeys(function ($item) {
                     return [
                         $item->key => [
                             'id'   => $item->id,
@@ -184,7 +185,7 @@ GRAPHQL;
                     ];
                 })->toArray();
                 $existingRecords = array_merge($existingRecords ?? [], $mapped);
-                $existingKeys = array_merge($existingKeys, array_keys($mapped));
+                $existingKeys    = array_merge($existingKeys, array_keys($mapped));
           });
 
         foreach ($products as $product) {
@@ -315,7 +316,7 @@ GRAPHQL;
      * fails, cannot be read, or does not finish within $timeoutSeconds.
      *
      * @param callable(): array $fetchOperation Returns the BulkOperation node as an array (empty when not found).
-     * @param callable(int): void|null $sleep  Injected for tests; defaults to sleep().
+     * @param callable(int): void|null $sleep Injected for tests; defaults to sleep().
      */
     public static function waitForBulkOperation(
         callable $fetchOperation,

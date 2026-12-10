@@ -2,7 +2,6 @@
 
 namespace Tcg\Common\Models;
 
-
 /**
  * Represents a product with various attributes and behaviors
  * related to an item in an inventory or catalog.

@@ -171,7 +171,7 @@ class BulkProductUpdate
     private function handleProductError(array $productData, string $shop, Exception $e, array &$results): void
     {
         $error               = "Product {$productData['product_id']} - Variant {$productData['variant_id']}: " . $e->getMessage(
-            );
+        );
         $results['errors'][] = $error;
 
         Log::warning('Individual product update failed', [
